@@ -511,6 +511,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25}
 @media (max-width:700px){.bln.thn3{margin:0}.dua{gap:6px}}
 @media (max-width:700px) and (max-height:660px){#hal-2 .rank.lebar{gap:19px}}
 @media (max-width:700px) and (max-height:660px){#hal-5 .rank.lebar{gap:19px}}
+.bb em{animation:none}.lihat .bb em{animation:muncul-pelan .4s ease calc(var(--d,0s) + .5s) both}
 
 </style>
 </head>
@@ -624,7 +625,7 @@ const banyak = 5;
 const daftarBatang = (id, arr, warna, ket) => { const mx = Math.max(...arr.map(a => a[1]));
   $(id).innerHTML = arr.map(([k, v], i) => batang(k, v, mx, i ? "#4d6f9c" : warna, .2 + i * .12, ket(v))).join(""); pasangTip($(id)); };
 const catatJab = "Pengelompokan jabatan dibuat dari kata dalam nama jabatan yang ditulis peserta.";
-const namaJab = { "Perencana": "Perencana dan analis perencanaan", "Kepala unit dan sekretaris": "Kepala subbagian, urusan, atau bagian", "Lainnya": "Lainnya atau jabatan tidak terisi" };
+const namaJab = { "Perencana": "Perencana dan analis perencanaan", "Kepala unit dan sekretaris": "Kepala subbagian, bagian, atau unit lain", "Lainnya": "Lainnya atau jabatan tidak terisi" };
 const jab = (arr, akhir) => arr.filter(a => a[0] !== akhir).sort((a, b) => b[1] - a[1]).concat(arr.filter(a => a[0] === akhir)).map(([k, v]) => [namaJab[k] || k, v]);
 const terbanyak = (key) => D.kl.map(k => [k.k, k[key]]).sort((a, b) => b[1] - a[1]);
 
@@ -654,7 +655,7 @@ kolomThn("#thMj", D.mjTahun, "mj", "Manajerial");
 /* 05 K/L yang belum punya lulusan Manajerial */
 { const nol = D.kl.filter(k => !k.mj).map(k => [k.k, k.op]).sort((a, b) => b[1] - a[1]);
   $("#h5").textContent = `Sebanyak ${nol.length} K/L belum punya lulusan Manajerial`;
-  $("#sub5").textContent = `Grafik ini menunjukkan ${mob ? 5 : 4} di antaranya yang lulusan Operatornya paling banyak. Nama lama dan nama baru sebuah K/L dihitung terpisah.`;
+  $("#sub5").textContent = `Grafik ini menunjukkan ${mob ? 5 : 4} di antaranya yang lulusan Operatornya paling banyak. Angka di samping batang adalah jumlah lulusan Operator.`;
   daftarBatang("#r5", nol.slice(0, mob ? 5 : 4), "var(--warn)", v => `${rb(v)} lulusan Operator, belum ada lulusan Manajerial`); }
 
 /* 06 jabatan Manajerial */
